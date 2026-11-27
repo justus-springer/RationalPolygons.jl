@@ -279,8 +279,12 @@ function log_canonicities(P :: RationalPolygon{T,N}, i :: Int) where {N,T <: Int
     return discrepancies(primitivize(v1), primitivize(v2))
 end
 
-log_canonicity(P :: RationalPolygon{T,N}, i :: Int) where {N,T <: Integer} =
-minimum(log_canonicities(P,i))
+# The first and last entries belong to the two rays; a regular cone has no
+# exceptional divisors, so every ε works.
+function log_canonicity(P :: RationalPolygon{T,N}, i :: Int) where {N,T <: Integer}
+    ds = log_canonicities(P,i)
+    return length(ds) == 2 ? one(T) // zero(T) : minimum(ds[2:end-1])
+end
 
 
 @doc raw"""
@@ -288,8 +292,9 @@ minimum(log_canonicities(P,i))
 
 Given a `k`-rational polygon `P`, return the maximal rational number 0 < ϵ ≤ 1
 such that ε*P contains only one `k`-rational point in its interior (the
-origin). For an ldp polygon, this equals the maximal rational number 0 < ε ≤ 1
-such that the associated toric surface is ε-log canonical.
+origin). For an ldp polygon, this equals the maximal rational number ε > 0
+such that the associated toric surface is ε-log canonical. If the surface is
+smooth, this returns `1//0`, which is infinity by Julia's convention.
 
 """
 log_canonicity(P :: RationalPolygon{T,N}) where {N,T <: Integer} =

@@ -119,6 +119,12 @@ end
     end
 end
 
+@testset "Log canonicity of Gorenstein index one" begin
+    Ps = union(classify_lattice_polygons_by_gorenstein_index(1)...)
+    @test count(is_smooth, Ps) == 5
+    @test all(P -> log_canonicity(P) == (is_smooth(P) ? 1//0 : 1), Ps)
+end
+
 @testset "Bäuerle's classification" begin
 
     a145582 = [5, 7, 18, 13, 33, 26, 45, 27, 51, 51, 67, 53, 69, 74, 133, 48,
