@@ -19,8 +19,14 @@ computer.
 ## Quick start
 
 ```@repl quick_start
-using RationalPolygons, Plots
+using RationalPolygons
 P = convex_hull(LatticePoint{Int}[(1,0),(0,1),(-1,1),(-1,0),(0,-1),(1,-1)])
+```
+
+With Plots.jl loaded, polygons can be drawn:
+
+```julia
+using Plots
 plot(P)
 ```
 
