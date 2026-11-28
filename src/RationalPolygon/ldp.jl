@@ -1,7 +1,7 @@
 @doc raw"""
     contains_origin_in_interior(P :: RationalPolygon)
 
-Check whether `P` contains the origin in its interior.
+Check whether ``P`` contains the origin in its interior.
 
 """
 contains_origin_in_interior(P :: RationalPolygon{T}) where {T <: Integer} =
@@ -22,7 +22,7 @@ all(i -> is_primitive(scaled_vertex(P,i)), 1 : N)
 @doc raw"""
     is_ldp(P :: RationalPolygon)
 
-Check whether `P` is a ldp polygon, i.e. is primitive and contains the origin
+Check whether ``P`` is LDP, i.e. is primitive and contains the origin
 in its interior.
 
 """
@@ -43,7 +43,19 @@ filter(i -> is_special_facet(P,i), 1 : N)
 @doc raw"""
     dual(P :: RationalPolygon{T}) where {T <: Integer}
 
-Return the dual of a polygon `P`. Throws an error if `P` does not contain the origin in its interior.
+Return the dual of a polygon ``P``. Throws an error if ``P`` does not contain the origin in its interior.
+
+# Example:
+
+```jldoctest
+julia> P = convex_hull(LatticePoint{Int}[(-1,-1),(1,0),(0,1)])
+Rational polygon of rationality 1 with 3 vertices.
+
+julia> vertex_matrix(dual(P))
+2×3 SMatrix{2, 3, Int64, 6} with indices SOneTo(2)×SOneTo(3):
+ -2   1  1
+  1  -2  1
+```
 
 """
 function dual(P :: RationalPolygon{T}) where {T <: Integer}
@@ -56,10 +68,11 @@ end
 @doc raw"""
     multiplicity(P :: RationalPolygon{T}, i :: Int) where {T <: Integer}
 
-The index of the sublattice spanned by the `i`-th and `i+1`-th scaled vertex of
-`P` (i.e. the determinant of those two vertices). For ldp polygons, this equals
+The index of the sublattice spanned by the ``i``-th and ``i+1``-th scaled vertex of
+``P`` (i.e. the determinant of those two vertices). For LDP polygons, this equals
 the order of the local class group associated with the toric fixed point
-associated to the `i`-th and `i+1`-th ray.
+associated to the ``i``-th and ``i+1``-th ray. See Definition 2.2.1
+and Proposition 2.2.10 of [Spr25](@cite).
 
 """
 multiplicity(P :: RationalPolygon{T}, i :: Int) where {T <: Integer} =
@@ -69,9 +82,10 @@ det(scaled_vertex(P,i), scaled_vertex(P,i+1))
 @doc raw"""
     multiplicity(P :: RationalPolygon{T,N}) where {N,T <: Integer}
 
-The order of the sublattice spanned by the scaled vertices of `P`. For ldp
-polygons, this equals the order of the torsion part of the divisors class group
-of the associated toric surface.
+The order of the sublattice spanned by the scaled vertices of ``P``. For LDP
+polygons, this equals the order of the torsion part of the divisor class group
+of the associated toric surface. See Definition 2.2.1
+and Proposition 2.2.5 of [Spr25](@cite).
 
 """
 multiplicity(P :: RationalPolygon{T,N}) where {N,T <: Integer} =
@@ -81,9 +95,9 @@ gcd([multiplicity(P,i) for i = 1 : N])
 @doc raw"""
     is_smooth(P :: RationalPolygon, i :: Int)
 
-Check whether the cone spanned by the `i`-th and `i+1`-th vertex of `P` is
-regular, i.e. generates the entire lattice. For ldp polygons, this means that
-the toric fixed point associated to the `i`-th and `i+1`-th ray is smooth.
+Check whether the cone spanned by the ``i``-th and ``i+1``-th vertex of ``P`` is
+regular, i.e. generates the entire lattice. For LDP polygons, this means that
+the toric fixed point associated to the ``i``-th and ``i+1``-th ray is smooth.
 
 """
 is_smooth(P :: RationalPolygon, i :: Int) =
@@ -93,7 +107,7 @@ multiplicity(P, i) == 1
 @doc raw"""
     is_smooth(P :: RationalPolygon)
 
-Check whether all cones of the face fan of `P` are regular. For ldp polygons,
+Check whether all cones of the face fan of ``P`` are regular. For LDP polygons,
 this means that the associated toric surface is smooth.
 
 """
@@ -104,9 +118,9 @@ all(i -> is_smooth(P, i), 1 : N)
 @doc raw"""
     picard_index(P :: RationalPolygon{T,N}) where {N,T <: Integer}
 
-The product of all local multiplicities of `P` divided by the global
-multiplicity. For ldp polygons, this equals the index of the Picard group inside
-the divisor class group of the associated toric surface, see [Spr24](@cite). 
+The product of all local multiplicities of ``P`` divided by the global
+multiplicity. For LDP polygons, this equals the index of the Picard group inside
+the divisor class group of the associated toric surface, see Theorem 2.2.11 of [Spr25](@cite)
 
 """
 picard_index(P :: RationalPolygon{T,N}) where {N,T <: Integer} =
@@ -118,11 +132,10 @@ gorenstein_index(v :: LatticePoint{T}, w :: LatticePoint{T}) where {T <: Integer
 @doc raw"""
     gorenstein_index(P :: RationalPolygon{T}, i :: Int)
 
-The multiplicity of `P` divided by `gcd(w[2] - v[2], v[1] - w[1])`, where `v`
-and `w` are the `i`-th and `i+1`-th scaled vertices of `P` respectively. For
-ldp polygons, this equals the local gorenstein at the toric fixed point
-associated to the `i`-th and `i+1`-th ray of `P`, see e.g. Lemma 3.9
-of [HaHaHaSp25](@cite).
+The multiplicity of ``P`` divided by `gcd(w[2] - v[2], v[1] - w[1])`, where ``v``
+and ``w`` are the ``i``-th and ``i+1``-th scaled vertices of ``P`` respectively. For
+LDP polygons, this equals the local Gorenstein at the toric fixed point
+associated to the ``i``-th and ``i+1``-th ray of ``P``, see Proposition 2.2.14 of [Spr25](@cite)
 
 """
 gorenstein_index(P :: RationalPolygon{T}, i :: Int) where {T <: Integer} =
@@ -132,8 +145,8 @@ gorenstein_index(scaled_vertex(P,i), scaled_vertex(P,i+1))
 @doc raw"""
     gorenstein_index(P :: RationalPolygon{T}) where {T <: Integer}
 
-The least common multiple of the local gorenstein indices of `P`. For ldp
-polygons, this equals the gorenstein index of the associated toric surface.
+The least common multiple of the local Gorenstein indices of ``P``. For LDP
+polygons, this equals the Gorenstein index of the associated toric surface.
 
 """
 function gorenstein_index(P :: RationalPolygon{T,N}) where {N,T <: Integer}
@@ -145,13 +158,13 @@ function gorenstein_index(P :: RationalPolygon{T,N}) where {N,T <: Integer}
 end
 
 @doc raw"""
-    degree_matrix(P :: RationalPolygon{T,N}) where {N, T <: Integer}
+    grading_matrix(P :: RationalPolygon{T,N}) where {N, T <: Integer}
 
 Return a tuple ``(Q_0, Q_1)`` where ``Q_0`` is the free part and ``Q_1``
-the torsion part of the degree matrix associated to ``P``.
+the torsion part of the grading matrix associated to ``P``.
 
 """
-function degree_matrix(P :: RationalPolygon{T,N}) where {N, T <: Integer}
+function grading_matrix(P :: RationalPolygon{T,N}) where {N, T <: Integer}
     S, U, _ = snf_with_transform(transpose(vertex_matrix(P)))
     d = S[2,2] # equals multiplicity(P)
     Q_free = SMatrix{N-2,N,T}(U[3:end,:])
@@ -161,34 +174,34 @@ end
 
 
 @doc raw"""
-    degree_matrix_free_part(P :: RationalPolygon)
+    grading_matrix_free_part(P :: RationalPolygon)
 
-Return the free part of the degree matrix associated to ``P``.
+Return the free part of the grading matrix associated to ``P``.
 
-# Example
+# Example:
 
 ```jldoctest
 julia> P = convex_hull(LatticePoint{Int}[(1,0), (2,5), (-4,-5), (-1,-5)])
 Rational polygon of rationality 1 with 4 vertices.
 
-julia> degree_matrix_free_part(P)
-2×4 StaticArraysCore.SMatrix{2, 4, Int64, 8} with indices SOneTo(2)×SOneTo(4):
+julia> grading_matrix_free_part(P)
+2×4 SMatrix{2, 4, Int64, 8} with indices SOneTo(2)×SOneTo(4):
  1  -1  3  0
  1   0  2  1
 ```
 
 """
-degree_matrix_free_part(P :: RationalPolygon) = degree_matrix(P)[1]
+grading_matrix_free_part(P :: RationalPolygon) = grading_matrix(P)[1]
 
 
 @doc raw"""
-    degree_matrix_torsion_part(P :: RationalPolygon)
+    grading_matrix_torsion_part(P :: RationalPolygon)
 
-Return the torsion part of the degree matrix associated to ``P``.
+Return the torsion part of the grading matrix associated to ``P``.
 If ``P`` has ``N`` vertices and has multiplicity ``\mu``, the result is a static vector of length ``N`` whose 
 entries are all between ``0`` and ``\mu-1``.
 
-# Example
+# Example:
 
 ```jldoctest
 julia> P = convex_hull(LatticePoint{Int}[(1,0), (2,5), (-4,-5), (-1,-5)])
@@ -197,8 +210,8 @@ Rational polygon of rationality 1 with 4 vertices.
 julia> multiplicity(P)
 5
 
-julia> degree_matrix_torsion_part(P)
-4-element StaticArraysCore.SVector{4, Int64} with indices SOneTo(4):
+julia> grading_matrix_torsion_part(P)
+4-element SVector{4, Int64} with indices SOneTo(4):
  4
  0
  1
@@ -206,7 +219,7 @@ julia> degree_matrix_torsion_part(P)
 ```
 
 """
-degree_matrix_torsion_part(P :: RationalPolygon) = degree_matrix(P)[2]
+grading_matrix_torsion_part(P :: RationalPolygon) = grading_matrix(P)[2]
 
 
 @doc raw"""
@@ -215,17 +228,18 @@ degree_matrix_torsion_part(P :: RationalPolygon) = degree_matrix(P)[2]
 Return the Gorenstein coefficients of an LDP polygon with ``N`` vertices.
 This is an integral matrix ``A = (a_{ij}) \in \ZZ^{N \times (N-2)}`` such that
 ``\iota w = \sum_{j=1}^{N-2} a_{ij} w_{j+i-1}``, where ``\iota`` is the
-Gorenstein index, ``w_i`` are the columns of the free part of the degree matrix,
-and ``w = w_1 + \dots + w_N`` is the class of the anticanonical divisor.
+Gorenstein index, ``w_i`` are the columns of the free part of the grading matrix,
+and ``w = w_1 + \dots + w_N`` is the class of the anticanonical divisor. See
+Construction 2.5.2 of [Spr25](@cite).
 
-# Example
+# Example:
 
 ```jldoctest
 julia> P = convex_hull(LatticePoint{Int}[(1,0), (2,5), (-4,-5), (-1,-5)])
 Rational polygon of rationality 1 with 4 vertices.
 
 julia> gorenstein_coefficients(P)
-4×2 StaticArraysCore.SMatrix{4, 2, Int64, 8} with indices SOneTo(4)×SOneTo(2):
+4×2 SMatrix{4, 2, Int64, 8} with indices SOneTo(4)×SOneTo(2):
  20   5
  15  10
   5  10
@@ -235,7 +249,7 @@ julia> gorenstein_coefficients(P)
 
 """
 function gorenstein_coefficients(P :: RationalPolygon{T,N}) where {T <: Integer, N}
-    Q = degree_matrix_free_part(P)
+    Q = grading_matrix_free_part(P)
     g = gorenstein_index(P)
     w = g * sum([Q[:, i] for i = 1 : N])
     As = SVector{N-2,T}[]
@@ -253,16 +267,16 @@ SMatrix{N,N,T}([(mod(j-i+1,1:N) ≤ N-2 ? ι - A[i,mod(j-i+1,1:N)] : ι) for i =
 @doc raw"""
     gorenstein_matrix(P :: RationalPolygon{T,N}) where {T <: Integer, N}
 
-Return the Gorenstein matrix of an LDP polygon.
+Return the Gorenstein matrix of an LDP polygon. See Definition 2.5.7 of [Spr25](@cite).
 
-# Example
+# Example:
 
 ```jldoctest
 julia> P = convex_hull(LatticePoint{Int}[(1,0), (2,5), (-4,-5), (-1,-5)])
 Rational polygon of rationality 1 with 4 vertices.
 
 julia> gorenstein_matrix(P)
-4×4 StaticArraysCore.SMatrix{4, 4, Int64, 16} with indices SOneTo(4)×SOneTo(4):
+4×4 SMatrix{4, 4, Int64, 16} with indices SOneTo(4)×SOneTo(4):
  -15    0   5   5
    5  -10  -5   5
    5    5   0  -5
@@ -290,11 +304,12 @@ end
 @doc raw"""
     log_canonicity(P :: RationalPolygon)
 
-Given a `k`-rational polygon `P`, return the maximal rational number 0 < ϵ ≤ 1
-such that ε*P contains only one `k`-rational point in its interior (the
-origin). For an ldp polygon, this equals the maximal rational number ε > 0
-such that the associated toric surface is ε-log canonical. If the surface is
-smooth, this returns `1//0`, which is infinity by Julia's convention.
+Given a ``k``-rational polygon ``P``, return the maximal rational number ``0 < \varepsilon \leq 1``
+such that ``\varepsilon*P`` contains only one ``k``-rational point in its interior (the
+origin). For an LDP polygon, this equals the maximal rational number ``\varepsilon > 0``
+such that the associated toric surface is ``\varepsilon``-log canonical. If the surface is
+smooth, this returns `1//0`, which is infinity by Julia's convention. See
+Definition 2.2.16 of [Spr25](@cite).
 
 """
 log_canonicity(P :: RationalPolygon{T,N}) where {N,T <: Integer} =
@@ -304,10 +319,10 @@ minimum([log_canonicity(P,i) for i = 1 : N])
 @doc raw"""
     toric_prime_divisor_self_intersection(P :: RationalPolygon, i :: Int)
 
-Writing `u`, `v` and `w` for the `i-1`-th, `i`-th and `i+1`-th scaled vertex of
-`P` respectively, return `det(w,u) // (det(u,v) * det(v,w))`. For ldp polygons,
-this equals the self intersection number of the `i`-th toric prime divisor, see
-e.g. Summary 3.2 of [HaHaSp25](@cite).
+Writing ``u``, ``v`` and ``w`` for the ``i-1``-th, ``i``-th and ``i+1``-th scaled vertex of
+``P`` respectively, return ``\frac{det(w,u)}{det(u,v) det(v,w)}``. For LDP polygons,
+this equals the self intersection number of the ``i``-th toric prime divisor. See
+Definition 2.2.22 of [Spr25](@cite).
 
 """
 function toric_prime_divisor_self_intersection(P :: RationalPolygon{T,N}, i :: Int) where {N, T <: Integer}
@@ -319,9 +334,9 @@ end
 @doc raw"""
     toric_prime_divisor_adjacent_intersection(P :: RationalPolygon, i :: Int)
 
-Writing `v` and `w` for the `i`-th and `i+1`-th scaled vertex of `P`, return `1
-// det(v,w)`. For ldp polygons, this equals the intersection number between the
-`i`-th and `i+1`-th toric prime divisors.
+Writing ``v`` and ``w`` for the ``i``-th and ``i+1``-th scaled vertex of ``P``, return
+``\frac{1}{\mathrm{det}(v,w)}``. For LDP polygons, this equals the intersection number between the
+``i``-th and ``i+1``-th toric prime divisors. See Definition 2.2.22 of [Spr25](@cite).
 
 """
 toric_prime_divisor_adjacent_intersection(P :: RationalPolygon{T,N}, i :: Int) where {N, T <: Integer} =
@@ -331,8 +346,8 @@ toric_prime_divisor_adjacent_intersection(P :: RationalPolygon{T,N}, i :: Int) w
 @doc raw"""
     degree(P :: RationalPolygon)
 
-For ldp polygons, return the self intersection number of an anticanonocal
-divisor of the associated toric surface.
+For LDP polygons, return the self intersection number of an anticanonical
+divisor of the associated toric surface. See Definition 2.2.22 of [Spr25](@cite).
 
 # Example:
 

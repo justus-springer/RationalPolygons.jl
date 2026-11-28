@@ -49,9 +49,9 @@ export convex_hull
 export create_polygon_dataset
 export CyclicGroup
 export degree
-export degree_matrix
-export degree_matrix_free_part
-export degree_matrix_torsion_part
+export grading_matrix
+export grading_matrix_free_part
+export grading_matrix_torsion_part
 export det
 export DihedralGroup
 export dim
@@ -74,7 +74,7 @@ export filter_ldp_polygons
 export generic_lattice_points
 export gorenstein_coefficients
 export gorenstein_coefficients_normal_form
-export gorenstein_coefficients_to_degree_matrix_minors
+export gorenstein_coefficients_to_grading_matrix_minors
 export gorenstein_index
 export gorenstein_index
 export gorenstein_matrix
@@ -88,6 +88,7 @@ export HDFCastryckStoragePreferences
 export HDFKoelmanStorage
 export HDFKoelmanStoragePreferences
 export HDFPicardIndexStorage
+export HDFPicardIndexStoragePreferences
 export HDFSubpolygonStorage
 export HDFSubpolygonStoragePreferences
 export height_one_points
@@ -191,6 +192,7 @@ export prettify
 export primitivize
 export pseudo_angle
 export pseudo_angle_with_distance
+export quadruple_decompositions
 export rationality
 export RationalPoint
 export RationalPolygon

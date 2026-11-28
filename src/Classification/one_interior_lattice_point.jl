@@ -2,9 +2,9 @@
 @doc raw"""
     classify_maximal_polygons_genus_one_m1p1(k :: T) where {T <: Integer}
 
-Return all maximal `k`-rational polygons with exactly one interior lattice
-point that can be realized in $\mathbb{R} \times [-1,1]$. If `primitive = true`
-is passed, then only primitive polygons (i.e. ldp polygons) are returned.
+Return all maximal ``k``-rational polygons with exactly one interior lattice
+point that can be realized in ``\mathbb{R} \times [-1,1]``. If `primitive = true`
+is passed, then only primitive polygons (i.e. LDP polygons) are returned.
 
 """
 function classify_maximal_polygons_genus_one_m1p1(k :: T; primitive :: Bool = false) where {T <: Integer}
@@ -53,9 +53,9 @@ end
 @doc raw"""
     classify_maximal_polygons_genus_one_m1p2(k :: T) where {T <: Integer}
 
-Return all maximal `k`-rational polygons with exactly one interior lattice
-point that can be realized in $\mathbb{R} \times [-1,2]$. If `primitive = true`
-is passed, then only primitive polygons (i.e. ldp polygons) are returned.
+Return all maximal ``k``-rational polygons with exactly one interior lattice
+point that can be realized in ``\mathbb{R} \times [-1,2]``. If `primitive = true`
+is passed, then only primitive polygons (i.e. LDP polygons) are returned.
 
 """
 function classify_maximal_polygons_genus_one_m1p2(k :: T; primitive :: Bool = false) where {T <: Integer}
@@ -132,10 +132,10 @@ end
 @doc raw"""
     classify_maximal_polygons_genus_one_m2p2(k :: T, q :: Int) where {T <: Integer}
 
-Return all maximal `k`-rational polygons with exactly one interior lattice
-point that can be realized in $\mathbb{R} \times [-2,2]$ that have non-empty
-intersection with the `q`-th classification box, where `1 ≤ q ≤ 3`. If
-`primitive = true` is passed, then only primitive polygons (i.e. ldp polygons)
+Return all maximal ``k``-rational polygons with exactly one interior lattice
+point that can be realized in ``\mathbb{R} \times [-2,2]`` and that have non-empty
+intersection with the ``q``-th classification box, where ``1 \leq q \leq 3``. If
+`primitive = true` is passed, then only primitive polygons (i.e. LDP polygons)
 are returned.
 
 """
@@ -279,20 +279,21 @@ end
 @doc raw"""
     classify_maximal_polygons_genus_one(k :: T) where {T <: Integer}
 
-Return all maximal `k`-rational polygons with exactly one interior lattice
-point. If `primitive = true` is passed, then only primitive polygons (i.e. ldp
+Return all ``k``-maximal polygons with exactly one interior lattice
+point. If `primitive = true` is passed, then only primitive polygons (i.e. LDP
 polygons) are returned.
 
 # Example:
 
-Compute the numbers of polygons for ``k ≤ 3``.
+We compute the numbers of polygons for ``k \leq 3``. See also Classification
+1.5.5 of [Spr25](@cite).
 
 ```jldoctest
 julia> length.(classify_maximal_polygons_genus_one.(1:3))
-4-element Vector{Int64}:
-   3
-  10
-  39
+3-element Vector{Int64}:
+  3
+ 10
+ 39
 ```
 
 """
@@ -338,17 +339,16 @@ end
 @doc raw"""
     classify_polygons_genus_one(k :: T) where {T <: Integer}
 
-Compute all `k`-rational polygons with exactly one interior lattice point. The following keyword arguments are supported:
+Compute all ``k``-rational polygons with exactly one interior lattice point. The following keyword arguments are supported:
 
-- `primitive :: Bool`. If set to true, only primitive polygons (i.e. ldp polygons) are returned.
-- `logging :: Bool`. Controls whether to display logging messages showing the
-current progress.
+- `primitive :: Bool`. If set to true, only primitive polygons (i.e. LDP polygons) are returned.
+- `logging :: Bool`. Controls whether to display logging messages showing the current progress.
 
 # Example:
 
-Reproduce the classifcation of all 5145 half-integral polygons with exactly one
-interior lattice point. It first computes all maximal polygons with
-`classify_maximal_polygons_genus_one` and then generates all their subpolygons.
+We reproduce the classification of all ``5145`` half-integral polygons with exactly one
+interior lattice point. It works by first computing all maximal polygons with
+[`classify_maximal_polygons_genus_one`](@ref) and then generating all their subpolygons.
 
 ```jldoctest
 julia> classify_polygons_genus_one(2; logging=true);

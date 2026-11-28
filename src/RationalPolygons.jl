@@ -52,4 +52,6 @@ include("Classification/kasprzyk_kreuzer_nill.jl")
 include("Classification/triangles_integral_degree.jl")
 include("Classification/quadrilaterals.jl")
 
+include("deprecated.jl")
+
 end # module RationalPolygons

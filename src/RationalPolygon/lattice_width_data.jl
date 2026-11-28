@@ -2,7 +2,7 @@
 @doc raw"""
     width(P :: RationalPolygon{T}, w :: Point{T}) where {T <: Integer}
 
-Return the lattice width of `P` in direction `w`.
+Return the lattice width of ``P`` in direction ``w``.
 
 # Example:
 
@@ -27,7 +27,7 @@ end
 @doc raw"""
     all_direction_vectors_with_width_less_than(P :: RationalPolygon{T}, c :: Rational{T}) where {T <: Integer}
 
-Return all direction vectors in which the width of `P` is less than or equal to a given constant.
+Return all direction vectors in which the width of ``P`` is less than or equal to a given constant.
 
 # Example:
 
@@ -36,7 +36,7 @@ julia> P = convex_hull(LatticePoint{Int}[(1,1),(1,-2),(-4,2),(-2,2)],2)
 Rational polygon of rationality 2 with 4 vertices.
 
 julia> all_direction_vectors_with_width_less_than(P, 3//1)
-4-element Vector{StaticArraysCore.SVector{2, Int64}}:
+4-element Vector{SVector{2, Int64}}:
  [1, 0]
  [0, 1]
  [1, 1]
@@ -55,7 +55,7 @@ end
 @doc raw"""
     width_with_direction_vectors(P :: RationalPolygon{T}) where {T <: Integer}
 
-Return the lattice width of `P` together with the list of direction vectors
+Return the lattice width of ``P`` together with the list of direction vectors
 that realize this width.
 
 
@@ -73,7 +73,7 @@ end
 @doc raw"""
     width(P :: RationalPolygon)
 
-Return the lattice width of `P`.
+Return the lattice width of ``P``.
 
 # Example:
 
@@ -92,8 +92,8 @@ width(P :: RationalPolygon) = width_with_direction_vectors(P)[1]
 @doc raw"""
     scaled_width(P :: RationalPolygon)
 
-Return the width of the scaled lattice polygon `k * P`, where `k` is the
-rationality of `P`. This equals `k * width(P)` and is always an integer.
+Return the width of the scaled lattice polygon ``kP``, where ``k`` is the
+rationality of ``P``. This equals `k * width(P)` and is always an integer.
 
 """
 scaled_width(P :: RationalPolygon) = numerator(rationality(P) * width(P))
@@ -102,8 +102,8 @@ scaled_width(P :: RationalPolygon) = numerator(rationality(P) * width(P))
 @doc raw"""
     width_direction_vectors(P :: RationalPolygon)
 
-Return the lattice width direction vectors of `P`, i.e. those directions that
-realize the lattice width of `P`.
+Return the lattice width direction vectors of ``P``, i.e. those directions that
+realize the lattice width of ``P``.
 
 # Example:
 
@@ -112,7 +112,7 @@ julia> P = convex_hull(LatticePoint{Int}[(1,1),(1,-2),(-4,2),(-2,2)],2)
 Rational polygon of rationality 2 with 4 vertices.
 
 julia> width_direction_vectors(P)
-2-element Vector{StaticArraysCore.SVector{2, Int64}}:
+2-element Vector{SVector{2, Int64}}:
  [0, 1]
  [1, 1]
 ```
@@ -124,8 +124,8 @@ width_direction_vectors(P :: RationalPolygon) = width_with_direction_vectors(P)[
 @doc raw"""
     adjust_to_width_direction(P :: RationalPolygon{T}, w :: Point{T}) where {T <: Integer}
 
-Apply an affine unimodular transformation to `P` that transforms the given
-width direction vector to (1,0), see Lemma 2.10 of [Boh23](@cite).
+Apply an affine unimodular transformation to ``P`` that transforms the given
+width direction vector to ``(1,0)``, see Lemma 2.10 of [Boh23](@cite).
 
 """
 function adjust_to_width_direction(P :: RationalPolygon{T}, w :: Point{T}) where {T <: Integer}
@@ -143,8 +143,8 @@ end
 @doc raw"""
     number_of_interior_integral_lines(P :: RationalPolygon{T}, w :: Point{T}) where {T <: Integer}
 
-Return the number of interior integral lines of `P` with respect to a given
-direction vector `w`.
+Return the number of interior integral lines of ``P`` with respect to a given
+direction vector ``w``.
 
 # Example:
 
@@ -172,7 +172,7 @@ end
 @doc raw"""
     minimal_number_of_interior_integral_lines(P :: RationalPolygon{T}) where {T <: Integer}
 
-Return the minimal number of interior integral lines of `P`.
+Return the minimal number of interior integral lines of ``P``.
 
 # Example:
 
@@ -195,8 +195,8 @@ end
 @doc raw"""
     is_realizable_in_interval(P :: RationalPolygon{T}, h :: T) where {T <: Integer}
 
-Check whether `P` is realizable in ``\mathbb{R} \times [0,h]``. This is true
-if and only if `minimal_number_of_interior_integral_lines` is less than or
+Check whether ``P`` is realizable in ``\mathbb{R} \times [0,h]``. This is true
+if and only if the minimal number of interior integral lines is less than or
 equal to ``h-1``.
 
 # Example:
@@ -221,7 +221,7 @@ minimal_number_of_interior_integral_lines(P) <= h - 1
     LatticeWidthData{T <: Integer}
 
 A struct capturing information about the lattice width of a rational polygon
-with respect to a some width direction vector, see Definition 2.11 of
+with respect to a lattice width direction vector, see Definition 2.11 of
 [Boh23](@cite). It has two fields:
 
 - `interval_of_nonzero_vertical_slice_length :: Tuple{Rational{T},Rational{T}}`,
@@ -246,7 +246,8 @@ position_of_longest_vertical_slice_length(lwd :: LatticeWidthData) =
     lattice_width_data(P :: RationalPolygon{T}, w :: Point{T}) where {T <: Integer}
 
 Compute the lattice width data of a rational polygon with respect to a given
-width direction vector, see Definition 2.11 of [Boh23](@cite). This function returns a value of type `LatticeWidthData`.
+width direction vector, see Definition 2.11 of [Boh23](@cite). 
+This function returns a value of type [`LatticeWidthData`](@ref).
 
 # Example:
 
@@ -255,7 +256,7 @@ julia> P = convex_hull(LatticePoint{Int}[(1,1),(1,-2),(-4,2),(-2,2)],2)
 Rational polygon of rationality 2 with 4 vertices.
 
 julia> ws = width_direction_vectors(P)
-2-element Vector{StaticArraysCore.SVector{2, Int64}}:
+2-element Vector{SVector{2, Int64}}:
  [0, 1]
  [1, 1]
 
@@ -284,7 +285,7 @@ end
 @doc raw"""
     number_of_interior_integral_vertical_lines(P :: RationalPolygon, w :: Point{T}) where {T <: Integer}
 
-Return the number of interior integral vertical lines of `P` with respect to a
+Return the number of interior integral vertical lines of ``P`` with respect to a
 given lattice width direction vector, see Definition 2.11 of [Boh23](@cite). 
 
 """
@@ -295,7 +296,7 @@ number_of_interior_integral_vertical_lines(lattice_width_data(P, w))
 @doc raw"""
     position_of_longest_vertical_slice_length(P :: RationalPolygon, w :: Point{T}) where {T <: Integer}
 
-Return the position of the longest vertical slicing length of `P` with respect
+Return the position of the longest vertical slicing length of ``P`` with respect
 to a given lattice width direction vector, see Definition 2.11 of
 [Boh23](@cite). 
 
@@ -307,7 +308,7 @@ position_of_longest_vertical_slice_length(lattice_width_data(P, w))
 @doc raw"""
     lattice_width_datas(P :: RationalPolygon{T}) where {T <: Integer}   
     
-Return the lattice with datas for all lattice width direction vectors of `P`.
+Return the lattice width data for all lattice width direction vectors of ``P``.
 
 """
 lattice_width_datas(P :: RationalPolygon{T}) where {T <: Integer} =
@@ -318,7 +319,7 @@ lattice_width_data.(P, width_direction_vectors(P))
     numbers_of_interior_integral_vertical_lines(P :: RationalPolygon{T}) where {T <: Integer}
 
 Return the number of interior integral vertical lines for all width direction
-vectors of `P`.
+vectors of ``P``.
 
 """
 numbers_of_interior_integral_vertical_lines(P :: RationalPolygon{T}) where {T <: Integer} =
@@ -329,7 +330,7 @@ numbers_of_interior_integral_vertical_lines(P :: RationalPolygon{T}) where {T <:
     positions_of_longest_vertical_slice_length(P :: RationalPolygon{T}) where {T <: Integer}
 
 Return the positions of the longest vertical slicing lengths for all width
-direction vectors of `P`.
+direction vectors of ``P``.
 
 """
 positions_of_longest_vertical_slice_length(P :: RationalPolygon{T}) where {T <: Integer} =
