@@ -5,6 +5,6 @@ authors:
   given-names: "Justus"
   orcid: "https://orcid.org/0009-0002-8457-1160"
 title: "RationalPolygons.jl"
-version: 1.0.0
-date-released: 2024-10-17
+version: 1.2.1
+date-released: 2026-11-28
 url: "https://github.com/justus-springer/RationalPolygons.jl"
